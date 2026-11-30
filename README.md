@@ -16,6 +16,7 @@ O projeto transforma um modelo de visão computacional previamente treinado em u
 - [Monitoramento das inferências](#monitoramento-das-inferências)
 - [Teste de carga e comportamento](#teste-de-carga-e-comportamento)
 - [Análise dos logs](#análise-dos-logs)
+- [Parte 2 da AV2: latência e drift](#parte-2-da-av2-latência-e-drift)
 - [Retenção dos logs](#retenção-dos-logs)
 - [Demonstração](#demonstração)
 - [Possíveis evoluções](#possíveis-evoluções)
@@ -432,6 +433,21 @@ uv run jupyter notebook
 Em seguida, abra `notebooks/voltlensai_log_analysis.ipynb`.
 
 > A análise depende da existência do arquivo `logs/inference.log`, gerado após a execução do serviço e o envio de requisições.
+
+---
+
+## Parte 2 da AV2: latência e drift
+
+A pasta [`av2_parte2/`](av2_parte2/) traz os scripts e o dashboard Streamlit da segunda parte. Eles calculam os percentis do tempo de resposta (p50/p90/p95/p99, boxplot e violino) e o drift entre um conjunto de referência e um de produção (KS e PSI).
+
+- Relatório: [`av2_parte2/RELATORIO.md`](av2_parte2/RELATORIO.md)
+- Manual de uso: [`av2_parte2/README.md`](av2_parte2/README.md)
+
+```bash
+uv sync --group monitoring
+uv run --group monitoring python av2_parte2/run_all.py          # com o servidor no ar
+uv run --group monitoring streamlit run av2_parte2/app.py       # dashboard
+```
 
 ---
 

@@ -1,0 +1,816 @@
+{
+  "reference_set": "reference",
+  "roles": {
+    "pixel_mean": "entrada (principal)",
+    "confidence": "saída (principal)"
+  },
+  "thresholds": {
+    "ks_d": 0.1,
+    "psi_stable": 0.1,
+    "psi_shift": 0.25,
+    "psi_bins": 10
+  },
+  "data_source": {
+    "control": "log do servidor",
+    "production": "log do servidor",
+    "reference": "log do servidor"
+  },
+  "comparisons": {
+    "production": {
+      "pixel_mean": {
+        "variable": "pixel_mean",
+        "kind": "continua",
+        "kind_reason": "real em [0, 255] (média de intensidades de pixel)",
+        "n_ref": 120,
+        "n_prod": 150,
+        "primary_metric": "KS",
+        "ks": {
+          "statistic": 0.30333333333333334,
+          "p_value": 6.617432621960314e-06,
+          "x_at_max": 64.91314652777778,
+          "cdf_ref_at_max": 0.016666666666666666,
+          "cdf_prod_at_max": 0.32,
+          "n_ref": 120,
+          "n_prod": 150,
+          "d_critical": 0.16633278662324671,
+          "alpha": 0.05
+        },
+        "alert": "ALERTA",
+        "psi": 0.7632513776130688,
+        "psi_alert": "MUDANÇA FORTE",
+        "psi_table": [
+          {
+            "faixa": "−∞ – 70.5",
+            "n_ref": 12,
+            "n_prod": 51,
+            "massa_ref": 0.1,
+            "massa_prod": 0.34,
+            "termo_psi": 0.29370610358930777
+          },
+          {
+            "faixa": "70.5 – 76.2",
+            "n_ref": 12,
+            "n_prod": 7,
+            "massa_ref": 0.1,
+            "massa_prod": 0.04666666666666667,
+            "termo_psi": 0.04064746944250116
+          },
+          {
+            "faixa": "76.2 – 98.4",
+            "n_ref": 12,
+            "n_prod": 14,
+            "massa_ref": 0.1,
+            "massa_prod": 0.09333333333333334,
+            "termo_psi": 0.00045995247657967635
+          },
+          {
+            "faixa": "98.4 – 119",
+            "n_ref": 12,
+            "n_prod": 10,
+            "massa_ref": 0.1,
+            "massa_prod": 0.06666666666666667,
+            "termo_psi": 0.013515503603605483
+          },
+          {
+            "faixa": "119 – 125",
+            "n_ref": 12,
+            "n_prod": 2,
+            "massa_ref": 0.1,
+            "massa_prod": 0.013333333333333334,
+            "termo_psi": 0.17462492844699629
+          },
+          {
+            "faixa": "125 – 131",
+            "n_ref": 12,
+            "n_prod": 20,
+            "massa_ref": 0.1,
+            "massa_prod": 0.13333333333333333,
+            "termo_psi": 0.009589402415059359
+          },
+          {
+            "faixa": "131 – 139",
+            "n_ref": 12,
+            "n_prod": 10,
+            "massa_ref": 0.1,
+            "massa_prod": 0.06666666666666667,
+            "termo_psi": 0.013515503603605483
+          },
+          {
+            "faixa": "139 – 147",
+            "n_ref": 12,
+            "n_prod": 5,
+            "massa_ref": 0.1,
+            "massa_prod": 0.03333333333333333,
+            "termo_psi": 0.07324081924454066
+          },
+          {
+            "faixa": "147 – 154",
+            "n_ref": 12,
+            "n_prod": 4,
+            "massa_ref": 0.1,
+            "massa_prod": 0.02666666666666667,
+            "termo_psi": 0.09692876159870344
+          },
+          {
+            "faixa": "154 – +∞",
+            "n_ref": 12,
+            "n_prod": 27,
+            "massa_ref": 0.1,
+            "massa_prod": 0.18,
+            "termo_psi": 0.047022933192169505
+          }
+        ],
+        "ref_median": 125.02780960648147,
+        "prod_median": 108.38384980856978
+      },
+      "confidence": {
+        "variable": "confidence",
+        "kind": "continua",
+        "kind_reason": "real em [0, 1] (sigmoide do objectness)",
+        "n_ref": 120,
+        "n_prod": 150,
+        "primary_metric": "KS",
+        "ks": {
+          "statistic": 0.355,
+          "p_value": 5.840283442366361e-08,
+          "x_at_max": 0.5990197062492371,
+          "cdf_ref_at_max": 0.025,
+          "cdf_prod_at_max": 0.38,
+          "n_ref": 120,
+          "n_prod": 150,
+          "d_critical": 0.16633278662324671,
+          "alpha": 0.05
+        },
+        "alert": "ALERTA",
+        "psi": 0.9230878949178281,
+        "psi_alert": "MUDANÇA FORTE",
+        "psi_table": [
+          {
+            "faixa": "−∞ – 0.636",
+            "n_ref": 12,
+            "n_prod": 62,
+            "massa_ref": 0.1,
+            "massa_prod": 0.41333333333333333,
+            "termo_psi": 0.4446463776354362
+          },
+          {
+            "faixa": "0.636 – 0.65",
+            "n_ref": 12,
+            "n_prod": 11,
+            "massa_ref": 0.1,
+            "massa_prod": 0.07333333333333333,
+            "termo_psi": 0.008270798088102391
+          },
+          {
+            "faixa": "0.65 – 0.655",
+            "n_ref": 12,
+            "n_prod": 6,
+            "massa_ref": 0.1,
+            "massa_prod": 0.04,
+            "termo_psi": 0.05497744391244931
+          },
+          {
+            "faixa": "0.655 – 0.668",
+            "n_ref": 12,
+            "n_prod": 20,
+            "massa_ref": 0.1,
+            "massa_prod": 0.13333333333333333,
+            "termo_psi": 0.009589402415059359
+          },
+          {
+            "faixa": "0.668 – 0.674",
+            "n_ref": 12,
+            "n_prod": 15,
+            "massa_ref": 0.1,
+            "massa_prod": 0.1,
+            "termo_psi": 0.0
+          },
+          {
+            "faixa": "0.674 – 0.678",
+            "n_ref": 12,
+            "n_prod": 5,
+            "massa_ref": 0.1,
+            "massa_prod": 0.03333333333333333,
+            "termo_psi": 0.07324081924454066
+          },
+          {
+            "faixa": "0.678 – 0.684",
+            "n_ref": 12,
+            "n_prod": 13,
+            "massa_ref": 0.1,
+            "massa_prod": 0.08666666666666667,
+            "termo_psi": 0.001908011248542311
+          },
+          {
+            "faixa": "0.684 – 0.69",
+            "n_ref": 12,
+            "n_prod": 5,
+            "massa_ref": 0.1,
+            "massa_prod": 0.03333333333333333,
+            "termo_psi": 0.07324081924454066
+          },
+          {
+            "faixa": "0.69 – 0.692",
+            "n_ref": 12,
+            "n_prod": 1,
+            "massa_ref": 0.1,
+            "massa_prod": 0.006666666666666667,
+            "termo_psi": 0.252751352102873
+          },
+          {
+            "faixa": "0.692 – +∞",
+            "n_ref": 12,
+            "n_prod": 12,
+            "massa_ref": 0.1,
+            "massa_prod": 0.08,
+            "termo_psi": 0.004462871026284198
+          }
+        ],
+        "ref_median": 0.6743631362915039,
+        "prod_median": 0.6522279381752014
+      },
+      "detected": {
+        "variable": "detected",
+        "kind": "discreta",
+        "kind_reason": "booleana (True/False)",
+        "n_ref": 120,
+        "n_prod": 150,
+        "primary_metric": "PSI",
+        "psi_sensitivity": {
+          "eps_1e-4": 0.19418723710062555,
+          "laplace_0.5": 0.07134407936507824
+        },
+        "alert": "MUDANÇA FORTE",
+        "psi": 0.3482634099527504,
+        "psi_alert": "MUDANÇA FORTE",
+        "psi_table": [
+          {
+            "faixa": "False",
+            "n_ref": 0,
+            "n_prod": 5,
+            "massa_ref": 0.0,
+            "massa_prod": 0.03333333333333333,
+            "termo_psi": 0.3471333582302277
+          },
+          {
+            "faixa": "True",
+            "n_ref": 120,
+            "n_prod": 145,
+            "massa_ref": 1.0,
+            "massa_prod": 0.9666666666666667,
+            "termo_psi": 0.0011300517225227111
+          }
+        ],
+        "ref_median": 1.0,
+        "prod_median": 1.0
+      },
+      "pixel_std": {
+        "variable": "pixel_std",
+        "kind": "continua",
+        "kind_reason": "real ≥ 0 (desvio-padrão de intensidades)",
+        "n_ref": 120,
+        "n_prod": 150,
+        "primary_metric": "KS",
+        "ks": {
+          "statistic": 0.4316666666666667,
+          "p_value": 1.1556140989432078e-11,
+          "x_at_max": 53.91612084891819,
+          "cdf_ref_at_max": 0.175,
+          "cdf_prod_at_max": 0.6066666666666667,
+          "n_ref": 120,
+          "n_prod": 150,
+          "d_critical": 0.16633278662324671,
+          "alpha": 0.05
+        },
+        "alert": "ALERTA",
+        "psi": 1.1152299674685815,
+        "psi_alert": "MUDANÇA FORTE",
+        "psi_table": [
+          {
+            "faixa": "−∞ – 48.3",
+            "n_ref": 12,
+            "n_prod": 75,
+            "massa_ref": 0.1,
+            "massa_prod": 0.5,
+            "termo_psi": 0.6437751649736402
+          },
+          {
+            "faixa": "48.3 – 54.8",
+            "n_ref": 12,
+            "n_prod": 19,
+            "massa_ref": 0.1,
+            "massa_prod": 0.12666666666666668,
+            "termo_psi": 0.006303700748379477
+          },
+          {
+            "faixa": "54.8 – 58.1",
+            "n_ref": 12,
+            "n_prod": 11,
+            "massa_ref": 0.1,
+            "massa_prod": 0.07333333333333333,
+            "termo_psi": 0.008270798088102391
+          },
+          {
+            "faixa": "58.1 – 60.7",
+            "n_ref": 12,
+            "n_prod": 10,
+            "massa_ref": 0.1,
+            "massa_prod": 0.06666666666666667,
+            "termo_psi": 0.013515503603605483
+          },
+          {
+            "faixa": "60.7 – 62.6",
+            "n_ref": 12,
+            "n_prod": 10,
+            "massa_ref": 0.1,
+            "massa_prod": 0.06666666666666667,
+            "termo_psi": 0.013515503603605483
+          },
+          {
+            "faixa": "62.6 – 64.5",
+            "n_ref": 12,
+            "n_prod": 4,
+            "massa_ref": 0.1,
+            "massa_prod": 0.02666666666666667,
+            "termo_psi": 0.09692876159870344
+          },
+          {
+            "faixa": "64.5 – 67.9",
+            "n_ref": 12,
+            "n_prod": 3,
+            "massa_ref": 0.1,
+            "massa_prod": 0.02,
+            "termo_psi": 0.12875503299472804
+          },
+          {
+            "faixa": "67.9 – 73.5",
+            "n_ref": 12,
+            "n_prod": 9,
+            "massa_ref": 0.1,
+            "massa_prod": 0.06,
+            "termo_psi": 0.020433024950639634
+          },
+          {
+            "faixa": "73.5 – 78.8",
+            "n_ref": 12,
+            "n_prod": 3,
+            "massa_ref": 0.1,
+            "massa_prod": 0.02,
+            "termo_psi": 0.12875503299472804
+          },
+          {
+            "faixa": "78.8 – +∞",
+            "n_ref": 12,
+            "n_prod": 6,
+            "massa_ref": 0.1,
+            "massa_prod": 0.04,
+            "termo_psi": 0.05497744391244931
+          }
+        ],
+        "ref_median": 62.55149023832152,
+        "prod_median": 47.61705449049185
+      }
+    },
+    "control": {
+      "pixel_mean": {
+        "variable": "pixel_mean",
+        "kind": "continua",
+        "kind_reason": "real em [0, 255] (média de intensidades de pixel)",
+        "n_ref": 120,
+        "n_prod": 100,
+        "primary_metric": "KS",
+        "ks": {
+          "statistic": 0.10666666666666669,
+          "p_value": 0.5277342045266844,
+          "x_at_max": 143.76894675925925,
+          "cdf_ref_at_max": 0.7333333333333333,
+          "cdf_prod_at_max": 0.84,
+          "n_ref": 120,
+          "n_prod": 100,
+          "d_critical": 0.18388781452118505,
+          "alpha": 0.05
+        },
+        "alert": "ATENÇÃO",
+        "psi": 0.08476233458230902,
+        "psi_alert": "ESTÁVEL",
+        "psi_table": [
+          {
+            "faixa": "−∞ – 70.5",
+            "n_ref": 12,
+            "n_prod": 11,
+            "massa_ref": 0.1,
+            "massa_prod": 0.11,
+            "termo_psi": 0.000953101798043247
+          },
+          {
+            "faixa": "70.5 – 76.2",
+            "n_ref": 12,
+            "n_prod": 9,
+            "massa_ref": 0.1,
+            "massa_prod": 0.09,
+            "termo_psi": 0.001053605156578265
+          },
+          {
+            "faixa": "76.2 – 98.4",
+            "n_ref": 12,
+            "n_prod": 11,
+            "massa_ref": 0.1,
+            "massa_prod": 0.11,
+            "termo_psi": 0.000953101798043247
+          },
+          {
+            "faixa": "98.4 – 119",
+            "n_ref": 12,
+            "n_prod": 8,
+            "massa_ref": 0.1,
+            "massa_prod": 0.08,
+            "termo_psi": 0.004462871026284198
+          },
+          {
+            "faixa": "119 – 125",
+            "n_ref": 12,
+            "n_prod": 8,
+            "massa_ref": 0.1,
+            "massa_prod": 0.08,
+            "termo_psi": 0.004462871026284198
+          },
+          {
+            "faixa": "125 – 131",
+            "n_ref": 12,
+            "n_prod": 11,
+            "massa_ref": 0.1,
+            "massa_prod": 0.11,
+            "termo_psi": 0.000953101798043247
+          },
+          {
+            "faixa": "131 – 139",
+            "n_ref": 12,
+            "n_prod": 17,
+            "massa_ref": 0.1,
+            "massa_prod": 0.17,
+            "termo_psi": 0.03714397757435193
+          },
+          {
+            "faixa": "139 – 147",
+            "n_ref": 12,
+            "n_prod": 12,
+            "massa_ref": 0.1,
+            "massa_prod": 0.12,
+            "termo_psi": 0.00364643113587909
+          },
+          {
+            "faixa": "147 – 154",
+            "n_ref": 12,
+            "n_prod": 6,
+            "massa_ref": 0.1,
+            "massa_prod": 0.06,
+            "termo_psi": 0.020433024950639634
+          },
+          {
+            "faixa": "154 – +∞",
+            "n_ref": 12,
+            "n_prod": 7,
+            "massa_ref": 0.1,
+            "massa_prod": 0.07,
+            "termo_psi": 0.010700248318161968
+          }
+        ],
+        "ref_median": 125.02780960648147,
+        "prod_median": 126.31696759259259
+      },
+      "confidence": {
+        "variable": "confidence",
+        "kind": "continua",
+        "kind_reason": "real em [0, 1] (sigmoide do objectness)",
+        "n_ref": 120,
+        "n_prod": 100,
+        "primary_metric": "KS",
+        "ks": {
+          "statistic": 0.08000000000000007,
+          "p_value": 0.8469533932695665,
+          "x_at_max": 0.6857249736785889,
+          "cdf_ref_at_max": 0.7,
+          "cdf_prod_at_max": 0.78,
+          "n_ref": 120,
+          "n_prod": 100,
+          "d_critical": 0.18388781452118505,
+          "alpha": 0.05
+        },
+        "alert": "ESTÁVEL",
+        "psi": 0.10334652615050603,
+        "psi_alert": "INVESTIGAR",
+        "psi_table": [
+          {
+            "faixa": "−∞ – 0.636",
+            "n_ref": 12,
+            "n_prod": 12,
+            "massa_ref": 0.1,
+            "massa_prod": 0.12,
+            "termo_psi": 0.00364643113587909
+          },
+          {
+            "faixa": "0.636 – 0.65",
+            "n_ref": 12,
+            "n_prod": 11,
+            "massa_ref": 0.1,
+            "massa_prod": 0.11,
+            "termo_psi": 0.000953101798043247
+          },
+          {
+            "faixa": "0.65 – 0.655",
+            "n_ref": 12,
+            "n_prod": 9,
+            "massa_ref": 0.1,
+            "massa_prod": 0.09,
+            "termo_psi": 0.001053605156578265
+          },
+          {
+            "faixa": "0.655 – 0.668",
+            "n_ref": 12,
+            "n_prod": 10,
+            "massa_ref": 0.1,
+            "massa_prod": 0.1,
+            "termo_psi": 0.0
+          },
+          {
+            "faixa": "0.668 – 0.674",
+            "n_ref": 12,
+            "n_prod": 10,
+            "massa_ref": 0.1,
+            "massa_prod": 0.1,
+            "termo_psi": 0.0
+          },
+          {
+            "faixa": "0.674 – 0.678",
+            "n_ref": 12,
+            "n_prod": 6,
+            "massa_ref": 0.1,
+            "massa_prod": 0.06,
+            "termo_psi": 0.020433024950639634
+          },
+          {
+            "faixa": "0.678 – 0.684",
+            "n_ref": 12,
+            "n_prod": 14,
+            "massa_ref": 0.1,
+            "massa_prod": 0.14,
+            "termo_psi": 0.013458889464848522
+          },
+          {
+            "faixa": "0.684 – 0.69",
+            "n_ref": 12,
+            "n_prod": 13,
+            "massa_ref": 0.1,
+            "massa_prod": 0.13,
+            "termo_psi": 0.007870927934024732
+          },
+          {
+            "faixa": "0.69 – 0.692",
+            "n_ref": 12,
+            "n_prod": 4,
+            "massa_ref": 0.1,
+            "massa_prod": 0.04,
+            "termo_psi": 0.05497744391244931
+          },
+          {
+            "faixa": "0.692 – +∞",
+            "n_ref": 12,
+            "n_prod": 11,
+            "massa_ref": 0.1,
+            "massa_prod": 0.11,
+            "termo_psi": 0.000953101798043247
+          }
+        ],
+        "ref_median": 0.6743631362915039,
+        "prod_median": 0.672652006149292
+      },
+      "detected": {
+        "variable": "detected",
+        "kind": "discreta",
+        "kind_reason": "booleana (True/False)",
+        "n_ref": 120,
+        "n_prod": 100,
+        "primary_metric": "PSI",
+        "psi_sensitivity": {
+          "eps_1e-4": 0.0,
+          "laplace_0.5": 0.0
+        },
+        "alert": "ESTÁVEL",
+        "psi": 0.0,
+        "psi_alert": "ESTÁVEL",
+        "psi_table": [
+          {
+            "faixa": "True",
+            "n_ref": 120,
+            "n_prod": 100,
+            "massa_ref": 1.0,
+            "massa_prod": 1.0,
+            "termo_psi": 0.0
+          }
+        ],
+        "ref_median": 1.0,
+        "prod_median": 1.0
+      },
+      "pixel_std": {
+        "variable": "pixel_std",
+        "kind": "continua",
+        "kind_reason": "real ≥ 0 (desvio-padrão de intensidades)",
+        "n_ref": 120,
+        "n_prod": 100,
+        "primary_metric": "KS",
+        "ks": {
+          "statistic": 0.14833333333333332,
+          "p_value": 0.16362644103056515,
+          "x_at_max": 59.62187335317159,
+          "cdf_ref_at_max": 0.3416666666666667,
+          "cdf_prod_at_max": 0.49,
+          "n_ref": 120,
+          "n_prod": 100,
+          "d_critical": 0.18388781452118505,
+          "alpha": 0.05
+        },
+        "alert": "ATENÇÃO",
+        "psi": 0.2104157117841856,
+        "psi_alert": "INVESTIGAR",
+        "psi_table": [
+          {
+            "faixa": "−∞ – 48.3",
+            "n_ref": 12,
+            "n_prod": 12,
+            "massa_ref": 0.1,
+            "massa_prod": 0.12,
+            "termo_psi": 0.00364643113587909
+          },
+          {
+            "faixa": "48.3 – 54.8",
+            "n_ref": 12,
+            "n_prod": 10,
+            "massa_ref": 0.1,
+            "massa_prod": 0.1,
+            "termo_psi": 0.0
+          },
+          {
+            "faixa": "54.8 – 58.1",
+            "n_ref": 12,
+            "n_prod": 14,
+            "massa_ref": 0.1,
+            "massa_prod": 0.14,
+            "termo_psi": 0.013458889464848522
+          },
+          {
+            "faixa": "58.1 – 60.7",
+            "n_ref": 12,
+            "n_prod": 16,
+            "massa_ref": 0.1,
+            "massa_prod": 0.16,
+            "termo_psi": 0.028200217754744128
+          },
+          {
+            "faixa": "60.7 – 62.6",
+            "n_ref": 12,
+            "n_prod": 3,
+            "massa_ref": 0.1,
+            "massa_prod": 0.03,
+            "termo_psi": 0.08427809630281553
+          },
+          {
+            "faixa": "62.6 – 64.5",
+            "n_ref": 12,
+            "n_prod": 5,
+            "massa_ref": 0.1,
+            "massa_prod": 0.05,
+            "termo_psi": 0.03465735902799726
+          },
+          {
+            "faixa": "64.5 – 67.9",
+            "n_ref": 12,
+            "n_prod": 12,
+            "massa_ref": 0.1,
+            "massa_prod": 0.12,
+            "termo_psi": 0.00364643113587909
+          },
+          {
+            "faixa": "67.9 – 73.5",
+            "n_ref": 12,
+            "n_prod": 13,
+            "massa_ref": 0.1,
+            "massa_prod": 0.13,
+            "termo_psi": 0.007870927934024732
+          },
+          {
+            "faixa": "73.5 – 78.8",
+            "n_ref": 12,
+            "n_prod": 5,
+            "massa_ref": 0.1,
+            "massa_prod": 0.05,
+            "termo_psi": 0.03465735902799726
+          },
+          {
+            "faixa": "78.8 – +∞",
+            "n_ref": 12,
+            "n_prod": 10,
+            "massa_ref": 0.1,
+            "massa_prod": 0.1,
+            "termo_psi": 0.0
+          }
+        ],
+        "ref_median": 62.55149023832152,
+        "prod_median": 60.42644795934852
+      }
+    }
+  },
+  "by_condition": [
+    {
+      "condição": "normal",
+      "n": 46,
+      "D pixel_mean": 0.15000000000000002,
+      "D crítico pixel_mean": 0.23551400566504394,
+      "alerta pixel_mean": "ATENÇÃO",
+      "mediana pixel_mean": 117.4116612339537,
+      "D confidence": 0.1923913043478261,
+      "D crítico confidence": 0.23551400566504394,
+      "alerta confidence": "ATENÇÃO",
+      "mediana confidence": 0.6699686646461487,
+      "não detectados": 0
+    },
+    {
+      "condição": "pouca luz",
+      "n": 30,
+      "D pixel_mean": 0.95,
+      "D crítico pixel_mean": 0.27722131103874453,
+      "alerta pixel_mean": "ALERTA",
+      "mediana pixel_mean": 37.046689120370374,
+      "D confidence": 1.0,
+      "D crítico confidence": 0.27722131103874453,
+      "alerta confidence": "ALERTA",
+      "mediana confidence": 0.21389712393283838,
+      "não detectados": 5
+    },
+    {
+      "condição": "superexposição",
+      "n": 15,
+      "D pixel_mean": 0.7,
+      "D crítico pixel_mean": 0.37193141777654737,
+      "alerta pixel_mean": "ALERTA",
+      "mediana pixel_mean": 188.70347291666667,
+      "D confidence": 0.21666666666666667,
+      "D crítico confidence": 0.37193141777654737,
+      "alerta confidence": "ATENÇÃO",
+      "mediana confidence": 0.6756294369697571,
+      "não detectados": 0
+    },
+    {
+      "condição": "desfoque de movimento",
+      "n": 22,
+      "D pixel_mean": 0.28863636363636364,
+      "D crítico pixel_mean": 0.31497380918179285,
+      "alerta pixel_mean": "ATENÇÃO",
+      "mediana pixel_mean": 113.43501684027777,
+      "D confidence": 0.5333333333333333,
+      "D crítico confidence": 0.31497380918179285,
+      "alerta confidence": "ALERTA",
+      "mediana confidence": 0.6528106033802032,
+      "não detectados": 0
+    },
+    {
+      "condição": "compressão (WhatsApp)",
+      "n": 22,
+      "D pixel_mean": 0.14924242424242423,
+      "D crítico pixel_mean": 0.31497380918179285,
+      "alerta pixel_mean": "ATENÇÃO",
+      "mediana pixel_mean": 127.81904453295144,
+      "D confidence": 0.4181818181818182,
+      "D crítico confidence": 0.31497380918179285,
+      "alerta confidence": "ALERTA",
+      "mediana confidence": 0.6433848440647125,
+      "não detectados": 0
+    },
+    {
+      "condição": "inclinada",
+      "n": 15,
+      "D pixel_mean": 0.18333333333333335,
+      "D crítico pixel_mean": 0.37193141777654737,
+      "alerta pixel_mean": "ATENÇÃO",
+      "mediana pixel_mean": 128.09033076397697,
+      "D confidence": 0.2333333333333334,
+      "D crítico confidence": 0.37193141777654737,
+      "alerta confidence": "ATENÇÃO",
+      "mediana confidence": 0.673080325126648,
+      "não detectados": 0
+    }
+  ],
+  "latency_by_set": {
+    "control": {
+      "p50": 136.14080000024842,
+      "p95": 144.78791500037005
+    },
+    "production": {
+      "p50": 163.15430000008746,
+      "p95": 204.65441499995904
+    },
+    "reference": {
+      "p50": 135.18564999992577,
+      "p95": 151.33911000006037
+    }
+  }
+}

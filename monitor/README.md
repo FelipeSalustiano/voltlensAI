@@ -90,6 +90,17 @@ df.to_csv(EXPORT_PATH, index=False, encoding="utf-8-sig")
 
 > **Atenção:** a exportação é manual. O CSV representa os registros existentes no momento em que a célula foi executada e **não é atualizado automaticamente** quando novas linhas são adicionadas ao JSONL. Para obter uma versão atualizada, execute novamente as células de leitura e exportação. O `inference.log` continua sendo a fonte original dos eventos.
 
+### 2.4 Variáveis monitoradas
+
+O log registra várias variáveis por pedido. Para o monitoramento de drift, duas são as principais:
+
+| Variável | Papel | Campo no log | Por que foi escolhida |
+| --- | --- | --- | --- |
+| `pixel_mean` | entrada | `input.pixel_mean` | Luminância média da foto em tons de cinza (0–255). Mede a condição de iluminação da captura, que muda muito em campo (pouca luz, flash, sol direto) e afeta o modelo. |
+| `confidence` | saída | `output.confidence` | Confiança da melhor caixa (0–1). Como o limiar de detecção é baixo (0,1), quase toda resposta tem `detected = true`, e a confiança é o sinal de saída que de fato varia. |
+
+As outras (`pixel_std`, `width`, `height`, `detected`, `bounding_box`) ficam como complementares. Na Parte 2, fotos com pouca luz foram a principal causa de drift nas duas variáveis; veja [`av2_parte2/RELATORIO.md`](../av2_parte2/RELATORIO.md).
+
 ## 3. Métricas Prometheus
 
 ### 3.1 Consultar o endpoint
