@@ -23,7 +23,7 @@ Scripts e dashboard que medem o **tempo de resposta** do `POST /predict` (percen
 ## 1. Estrutura da pasta
 
 ```text
-av2_parte2/
+monitoring_statistics/
 ├── README.md                 # este manual
 ├── RELATORIO.md              # relatório breve com os resultados
 ├── REFERENCIAS.md            # bibliografia
@@ -73,7 +73,7 @@ Espere a linha `Service MeterDetectionService initialized`.
 **Terminal 2 — Parte 2 completa:**
 
 ```bash
-uv run --group monitoring python av2_parte2/run_all.py
+uv run --group monitoring python monitoring_statistics/run_all.py
 ```
 
 Leva alguns minutos (cerca de 5 num notebook com 4 núcleos, só CPU): monta os conjuntos, mede 500 pedidos sequenciais e 500 com 4 clientes, gera o relatório de latência, envia os três conjuntos e gera o relatório de drift. Opções:
@@ -95,7 +95,7 @@ Todos os scripts aceitam `--help`.
 ### 4.1 `build_datasets.py` — item 2 (não precisa do servidor)
 
 ```bash
-uv run --group monitoring python av2_parte2/build_datasets.py
+uv run --group monitoring python monitoring_statistics/build_datasets.py
 ```
 
 Lê `data/base/*.jpeg` e `data/base/curadoria.csv` e gera:
@@ -118,8 +118,8 @@ Para mudar o que conta como "ideal", edite a coluna `referencia` de `curadoria.c
 ### 4.2 `latency_benchmark.py` — item 1 (precisa do servidor)
 
 ```bash
-uv run --group monitoring python av2_parte2/latency_benchmark.py -n 500
-uv run --group monitoring python av2_parte2/latency_benchmark.py -n 500 --concurrency 4
+uv run --group monitoring python monitoring_statistics/latency_benchmark.py -n 500
+uv run --group monitoring python monitoring_statistics/latency_benchmark.py -n 500 --concurrency 4
 ```
 
 Envia `--warmup` pedidos de aquecimento (descartados da análise) e mais `-n` pedidos medidos. Cada pedido é cronometrado no cliente, da abertura da conexão até a leitura completa da resposta.
@@ -129,7 +129,7 @@ Envia `--warmup` pedidos de aquecimento (descartados da análise) e mais `-n` pe
 | `--url` | `http://127.0.0.1:3000/predict` | Endpoint medido |
 | `-n`, `--requests` | 500 | Pedidos medidos (o enunciado pede ≥ 100) |
 | `--warmup` | 10 | Pedidos iniciais descartados |
-| `--images-dir` | `av2_parte2/data/reference` | Imagens enviadas, sorteadas com reposição |
+| `--images-dir` | `monitoring_statistics/data/reference` | Imagens enviadas, sorteadas com reposição |
 | `--concurrency` | 1 | Clientes simultâneos |
 | `--server-log` | `logs/inference.log` | Log do servidor para anexar a latência interna (só no modo sequencial) |
 | `--scenario` | `seq` / `concN` | Rótulo do cenário no CSV |
@@ -138,7 +138,7 @@ Envia `--warmup` pedidos de aquecimento (descartados da análise) e mais `-n` pe
 ### 4.3 `latency_report.py` — item 1
 
 ```bash
-uv run --group monitoring python av2_parte2/latency_report.py --sla-ms 400 --sla-percentile 95
+uv run --group monitoring python monitoring_statistics/latency_report.py --sla-ms 400 --sla-percentile 95
 ```
 
 Lê todos os `results/latency/latency_raw_*.csv` e gera:
@@ -160,8 +160,8 @@ Lê todos os `results/latency/latency_raw_*.csv` e gera:
 ### 4.4 `submit_datasets.py` — item 3 (precisa do servidor)
 
 ```bash
-uv run --group monitoring python av2_parte2/submit_datasets.py
-uv run --group monitoring python av2_parte2/submit_datasets.py --sets reference production
+uv run --group monitoring python monitoring_statistics/submit_datasets.py
+uv run --group monitoring python monitoring_statistics/submit_datasets.py --sets reference production
 ```
 
 Envia cada conjunto separadamente, um pedido por vez, e grava `results/drift/responses.csv`. Se o servidor roda na mesma máquina, o script lê as linhas novas de `logs/inference.log` (o log da Parte 1). Ele confere que o `pixel_mean` do log é igual ao calculado no cliente e que a `confidence` do log é igual à da resposta, e então usa os valores do log. Se o log não estiver acessível, usa os do cliente, calculados com a mesma fórmula do `service.py`.
@@ -176,8 +176,8 @@ Envia cada conjunto separadamente, um pedido por vez, e grava `results/drift/res
 ### 4.5 `drift_report.py` — item 3
 
 ```bash
-uv run --group monitoring python av2_parte2/drift_report.py
-uv run --group monitoring python av2_parte2/drift_report.py --input-var pixel_mean --output-var confidence --extra-vars detected pixel_std width
+uv run --group monitoring python monitoring_statistics/drift_report.py
+uv run --group monitoring python monitoring_statistics/drift_report.py --input-var pixel_mean --output-var confidence --extra-vars detected pixel_std width
 ```
 
 Para cada variável, aplica a regra do enunciado (contínua → KS; caso contrário → PSI) e gera `drift_report.md`, `drift_summary.json`, `drift_by_condition.csv` e as figuras `fig_drift_<variável>.png` e `fig_by_condition.png`.
@@ -199,7 +199,7 @@ Variáveis disponíveis: `pixel_mean`, `pixel_std`, `width`, `height` (entrada) 
 ## 5. Dashboard Streamlit
 
 ```bash
-uv run --group monitoring streamlit run av2_parte2/app.py
+uv run --group monitoring streamlit run monitoring_statistics/app.py
 ```
 
 O navegador abre em `http://localhost:8501`. São quatro abas:
@@ -213,10 +213,10 @@ Na barra lateral ficam os limiares (SLA, percentil, limiar de D, exigência do D
 
 ## 6. Usando outros dados (fotos reais, servidor remoto)
 
-- **Fotos reais de produção.** Crie uma pasta, por exemplo `av2_parte2/data/campo_real/`, e coloque os JPEGs nela. Sem `manifest.csv`, o `submit_datasets.py` monta um automaticamente (condição `nao_informada`). Depois rode:
+- **Fotos reais de produção.** Crie uma pasta, por exemplo `monitoring_statistics/data/campo_real/`, e coloque os JPEGs nela. Sem `manifest.csv`, o `submit_datasets.py` monta um automaticamente (condição `nao_informada`). Depois rode:
   ```bash
-  uv run --group monitoring python av2_parte2/submit_datasets.py --sets reference campo_real
-  uv run --group monitoring python av2_parte2/drift_report.py --production campo_real --control ""
+  uv run --group monitoring python monitoring_statistics/submit_datasets.py --sets reference campo_real
+  uv run --group monitoring python monitoring_statistics/drift_report.py --production campo_real --control ""
   ```
 - **Imagens de treino como referência.** Se tiver acesso ao conjunto de treino, coloque uma amostra (≥ 100) em `data/treino/` e use `--sets treino ...` e `--reference treino`.
 - **Servidor em outra máquina.** Passe `--url http://<host>:3000/predict` e `--server-log ""`. Os valores de entrada passam a ser calculados no cliente, com a mesma fórmula do serviço.
