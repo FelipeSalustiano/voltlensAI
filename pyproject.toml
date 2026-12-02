@@ -17,3 +17,15 @@ dependencies = [
 [build-system]
 requires = ["uv_build>=0.12.23,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+# Parte 2 da AV2: scripts de monitoramento (latência, KS/PSI) e dashboard.
+# Instale com: uv sync --group monitoring
+monitoring = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "matplotlib>=3.9",
+    "streamlit>=1.50",
+    "plotly>=5.24",
+]

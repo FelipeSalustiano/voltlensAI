@@ -1,0 +1,19 @@
+base_id,arquivo_original,origem,referencia,descricao
+dataset_01,images/exemple_image1.jpeg,fotos de exemplo do grupo (360x480),sim,medidor digital atrás de vidro; leve reflexo
+dataset_02,images/exemple_image2.jpeg,fotos de exemplo do grupo (360x480),sim,caixa de medição branca; medidor pequeno no visor
+dataset_03,images/exemple_image3.jpeg,fotos de exemplo do grupo (360x480),sim,medidor parcialmente coberto por papel rasgado; reflexo
+dataset_04,images/exemple_image4.jpeg,fotos de exemplo do grupo (360x480),sim,medidor atrás de vidro com reflexo de mão
+dataset_05,images/exemple_image5.jpeg,fotos de exemplo do grupo (360x480),sim,medidor em primeiro plano; reflexo do fotógrafo
+campo_01,braintech WhatsApp 2026-10-23 21.05.53.2,foto de campo (1200x1600),sim,medidor digital nítido; display legível
+campo_02,braintech WhatsApp 2026-10-23 21.05.53,foto de campo (1200x1600),sim,medidor digital nítido; display zerado
+campo_03,braintech WhatsApp 2026-10-23 21.13.16.2,foto de campo (1200x1600),nao,tampa azul fechada; medidor quase invisível pelo furo
+campo_04,braintech WhatsApp 2026-10-23 21.13.16.3,foto de campo (1200x1600),nao,caixa cinza fechada na parede; medidor não visível
+campo_05,braintech WhatsApp 2026-10-23 21.13.16,foto de campo (1200x1600),sim,medidor em caixa preta na parede; iluminação razoável
+campo_06,braintech WhatsApp 2026-10-23 21.26.17,foto de campo (900x1600),sim,caixa 703 iluminada; medidor visível
+campo_07,braintech WhatsApp 2026-10-23 21.26.18 (1),foto de campo (900x1600),nao,caixa 703 no escuro; só o LED vermelho aparece
+campo_08,braintech WhatsApp 2026-10-23 21.26.18 (2),foto de campo (900x1600),nao,medidor analógico com pouca luz
+campo_09,braintech WhatsApp 2026-10-23 21.26.18,foto de campo (900x1600),sim,caixa 702 iluminada; medidor visível
+campo_10,braintech WhatsApp 2026-10-23 21.26.19,foto de campo (900x1600),nao,medidor digital quase no escuro
+campo_11,braintech WhatsApp 2026-10-23 21.29.30,foto de campo (900x1600),nao,tomada na parede (não é medidor)
+campo_12,braintech WhatsApp 2026-10-23 21.31.59,foto de campo (900x1600),nao,medidor com mão e impressora térmica na frente
+campo_13,braintech WhatsApp 2026-10-23 21.32.12,foto de campo (900x1600),nao,medidor com mão fazendo joinha ao lado
